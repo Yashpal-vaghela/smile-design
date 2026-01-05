@@ -1,0 +1,103 @@
+{% load static %}
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Smile Design AI - Live Capture</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; max-width: 1100px; margin: 0 auto; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+    .card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px; background: #fff; }
+    .muted { color: #6b7280; font-size: 14px; }
+    #video, #freezeImg { width: 100%; max-width: 640px; aspect-ratio: 4/3; background: #111; border-radius: 10px; }
+    #controls { display:flex; gap:10px; flex-wrap: wrap; margin-top: 10px; align-items:center; }
+    button { padding: 10px 14px; border-radius: 10px; border: 1px solid #d1d5db; background: #111827; color: white; cursor: pointer; }
+    button.secondary { background: white; color: #111827; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    #status { font-weight: 700; }
+    input[type="file"] { padding: 10px; border: 1px dashed #d1d5db; border-radius: 10px; width: 100%; }
+    .hidden { display: none !important; }
+
+    /* Slider */
+    .sliderWrap { width: 100%; max-width: 720px; }
+    .compare {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+      background: #111;
+    }
+    .compare img { width: 100%; display: block; }
+    .compare .after {
+      position: absolute;
+      inset: 0;
+      width: 50%;
+      overflow: hidden;
+      border-right: 2px solid rgba(255,255,255,0.8);
+    }
+    .compare .after img { width: 200%; /* makes it cover when container clips */ transform: translateX(-50%); }
+    .range { width: 100%; margin-top: 10px; }
+    .downloads { display:flex; gap:10px; flex-wrap: wrap; margin-top: 10px; }
+    .downloads a {
+      display:inline-block; padding:10px 14px; border-radius: 10px;
+      border:1px solid #d1d5db; text-decoration:none;
+      background:white; color:#111827; font-weight: 700;
+    }
+    .error { color: #b91c1c; font-weight: 700; }
+    .ok { color: #047857; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>Smile Design AI</h1>
+  <p class="muted">Smile and the <b>Capture</b> button will enable automatically when your smile confidence is above the threshold. After capturing, preview the result and press <b>Confirm</b> to generate the smile design (teeth only).</p>
+
+  <div class="row">
+    <div class="card">
+      <h3>Live Capture</h3>
+      <video id="video" autoplay playsinline muted></video>
+      <img id="freezeImg" class="hidden" alt="Captured" />
+      <canvas id="canvas" width="640" height="480" class="hidden"></canvas>
+
+      <div id="controls">
+        <button id="captureBtn" disabled>Capture</button>
+        <button id="recaptureBtn" class="secondary hidden">Recapture</button>
+        <button id="confirmBtn" disabled>Confirm & Generate</button>
+        <span id="status">Confidence: 0.00 — Visible: false</span>
+      </div>
+
+      <p id="msg" class="muted" style="margin-top:10px;"></p>
+    </div>
+
+    <div class="card">
+      <h3>Preview & Result</h3>
+
+<div id="resultWrap" class="hidden" style="margin-top:16px;">
+  <p id="resultStatus" class="muted"></p>
+  <div class="row" style="grid-template-columns: 1fr 1fr; gap: 12px;">
+    <div>
+      <p class="muted"><b>Before</b></p>
+      <img id="beforeImg" src="" alt="Before" style="width:100%; border-radius:10px; border:1px solid #e5e7eb;" />
+    </div>
+    <div>
+      <p class="muted"><b>After</b></p>
+      <img id="afterImg" src="" alt="After" style="width:100%; border-radius:10px; border:1px solid #e5e7eb;" />
+    </div>
+  </div>
+  <div class="downloads" style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+    <a id="dlBefore" href="#" download="before.jpg">Download Before</a>
+    <a id="dlAfter" href="#" download="after.jpg">Download After</a>
+  </div>
+</div>
+
+<p id="errorBox" class="error hidden" style="margin-top:14px;"></p>
+    </div>
+  </div>
+
+  <script>
+    const THRESHOLD = parseFloat("{{ threshold|default:'0.65' }}");
+  </script>
+  <script src="{% static 'detector/smile_ai.js' %}"></script>
+</body>
+</html>
