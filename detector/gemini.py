@@ -13,7 +13,6 @@ Optional Django settings:
 """
 import os
 from typing import Optional
-
 from django.conf import settings
 
 PROMPT = r"""TASK: Using [INPUT_IMAGE], perform a high-end cosmetic dentistry digital smile design. The design must strictly adhere to the visible natural tooth structure only.

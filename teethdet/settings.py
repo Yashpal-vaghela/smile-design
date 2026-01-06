@@ -1,8 +1,9 @@
 import os
 from pathlib import Path
+from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-
+load_dotenv(BASE_DIR / ".env")
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "replace-this-with-a-secure-key")
 DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",") if not DEBUG else ["*"]
@@ -73,13 +74,11 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-GEMINI_API_KEY = 'AIzaSyB5gh6wHhhoIKxwhtN8b-zX4IcrTf90y24'
-GEMINI_MODEL_NAME = 'gemini-3.0-pro-image-preview'
 # Teeth detector config
 TEETH_MODEL_PATH = str(BASE_DIR / "detector" / "ml_models" / "best.pt")
 TEETH_MODEL_DEVICE = os.environ.get("TEETH_MODEL_DEVICE", "cpu")
 TEETH_DETECTION_THRESHOLD = float(os.environ.get("TEETH_DETECTION_THRESHOLD", "0.65"))
 
 # Gemini config (optional)
-# GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
-# GEMINI_MODEL_NAME = os.environ.get("GEMINI_MODEL_NAME", "gemini-2.0-flash-exp")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+GEMINI_MODEL_NAME = os.getenv("GEMINI_MODEL_NAME", "gemini-2.0-flash-exp")
