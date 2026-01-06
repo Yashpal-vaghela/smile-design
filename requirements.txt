@@ -3,4 +3,5 @@ ultralytics
 opencv-python
 numpy
 pillow
-google-generativeai  # optional (needed for smile design generation)
+google-generativeai  
+python-dotenv

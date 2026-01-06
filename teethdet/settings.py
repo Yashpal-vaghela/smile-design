@@ -81,4 +81,4 @@ TEETH_DETECTION_THRESHOLD = float(os.environ.get("TEETH_DETECTION_THRESHOLD", "0
 
 # Gemini config (optional)
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-GEMINI_MODEL_NAME = os.getenv("GEMINI_MODEL_NAME", "gemini-2.0-flash-exp")
+GEMINI_MODEL_NAME = os.getenv("GEMINI_MODEL_NAME")
