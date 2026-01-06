@@ -7,6 +7,8 @@ from django.shortcuts import render
 from django.http import JsonResponse, HttpResponseBadRequest
 from django.views.decorators.csrf import csrf_exempt
 from django.conf import settings
+from detector.gemini import add_logo_on_right
+
 
 from .yolo import decode_base64_image, run_inference_on_bgr, encode_image_to_base64_jpeg
 
@@ -121,6 +123,13 @@ def smile_design_api(request):
 
     import cv2
     cv2.imwrite(before_path, img_bgr)
+
+
+    add_logo_on_right(
+        before_path,
+        os.path.join(settings.MEDIA_ROOT, "logo", "usd-logo.png")
+        )
+
 
     # Run Gemini (full image)
     try:
